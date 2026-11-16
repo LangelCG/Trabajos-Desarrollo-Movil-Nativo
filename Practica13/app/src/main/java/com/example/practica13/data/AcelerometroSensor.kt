@@ -34,6 +34,7 @@ class AcelerometroSensor(context: Context) : SensorEventListener {
 
     private var ultimoShake = 0L
     private var shakeCount = 0
+    private var sobreUmbralAnterior = false
 
     /** true si el dispositivo cuenta con acelerómetro */
     val disponible: Boolean get() = acelerometro != null
@@ -76,20 +77,27 @@ class AcelerometroSensor(context: Context) : SensorEventListener {
         val fuerza = magnitud - SensorManager.GRAVITY_EARTH
 
         val ahora = System.currentTimeMillis()
-        val sacudida = fuerza >= UMBRAL_SHAKE
+        val sobreUmbral = fuerza >= UMBRAL_SHAKE
 
-        // Anti-rebote: se ignoran sacudidas consecutivas en menos de 800 ms
-        if (sacudida && ahora - ultimoShake >= INTERVALO_SHAKE) {
+        // Detección por flanco: solo se cuenta una sacudida cuando la fuerza
+        // CRUZA el umbral de abajo hacia arriba (evita repetir mientras se
+        // mantiene por encima). Anti-rebote: 800 ms mínimos entre sacudidas.
+        val flancoDeSubida = sobreUmbral && !sobreUmbralAnterior
+        sobreUmbralAnterior = sobreUmbral
+
+        if (flancoDeSubida && ahora - ultimoShake >= INTERVALO_SHAKE) {
             ultimoShake = ahora
             shakeCount++
         }
+
+        val shakeReciente = ahora - ultimoShake < INTERVALO_SHAKE && shakeCount > 0
 
         _estado.value = EstadoSensor(
             ejeX = x,
             ejeY = y,
             ejeZ = z,
             fuerza = fuerza,
-            sacudidaDetectada = sacudida && ahora - ultimoShake < 800,
+            sacudidaDetectada = shakeReciente,
             contadorShake = shakeCount,
             timestamp = ahora
         )

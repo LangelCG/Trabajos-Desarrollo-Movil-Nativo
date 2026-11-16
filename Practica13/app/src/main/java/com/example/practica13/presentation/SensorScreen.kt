@@ -61,10 +61,12 @@ private val NaranjaShake = Color(0xFFFF9800)
 @Composable
 fun SensorScreen(estado: EstadoSensor, sensorDisponible: Boolean) {
 
-    // Fondo que cambia de color durante ~800 ms cuando se detecta la sacudida
+    // Fondo que cambia de color durante ~800 ms cuando se detecta la sacudida.
+    // Se activa solo al incrementar el contador (evita que la UI se quede pegada
+    // cuando llegan eventos nuevos sin sacudida).
     var shakeReciente by remember { mutableStateOf(false) }
-    LaunchedEffect(estado.timestamp, estado.contadorShake) {
-        if (estado.sacudidaDetectada) {
+    LaunchedEffect(estado.contadorShake) {
+        if (estado.contadorShake > 0 && estado.sacudidaDetectada) {
             shakeReciente = true
             delay(800)
             shakeReciente = false

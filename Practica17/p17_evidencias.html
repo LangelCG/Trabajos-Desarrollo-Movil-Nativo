@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Práctica 17 - Evidencias</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #000000; font-size: 11pt; line-height: 1.4; margin: 0; }
+  .portada { text-align: center; padding-top: 4cm; }
+  .portada .linea { margin: 0.6cm 0; }
+  .portada .titulo { font-weight: bold; font-size: 16pt; margin: 0.8cm 0; }
+  .portada .negrita { font-weight: bold; }
+  .indice { margin-top: 1cm; }
+  .indice h2 { font-size: 13pt; font-weight: bold; text-transform: uppercase; }
+  .seccion { margin-top: 1cm; }
+  .seccion h2 { font-size: 13pt; font-weight: bold; }
+  .seccion h3 { font-size: 11.5pt; font-weight: bold; margin-top: 0.5cm; page-break-after: avoid; }
+  .seccion p { text-align: justify; margin: 0.3cm 0; }
+  .figura { text-align: center; margin: 0.3cm 0; page-break-inside: avoid; }
+  .figura img { max-width: 100%; width: 9cm; border: 1px solid #cccccc; }
+  .repo { text-align: left; background: #f5f5f5; padding: 0.6cm; border: 1px solid #dddddd; margin: 0.5cm 0; }
+  .repo a { color: #000000; text-decoration: underline; font-weight: bold; }
+  .page-break { page-break-after: always; }
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<div class="portada">
+  <div class="linea negrita">UNIVERSIDAD AUTÓNOMA DE SINALOA</div>
+  <div class="linea">Facultad de Ingeniería Mochis</div>
+  <div class="linea negrita">Licenciatura en Ingeniería de Software</div>
+  <div class="linea negrita">Materia: 2026_IS_Desarrollo Móvil Nativo</div>
+  <div class="linea titulo">Práctica 17: Arquitectura MVVM y Manejo de Estados</div>
+  <div class="linea">Autor: Luis Angel Cruz Galaviz</div>
+  <div class="linea">Grupo: Semestre VII</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ ÍNDICE ============ -->
+<div class="indice">
+  <h2>Índice</h2>
+  <p>1. Enlace al repositorio</p>
+  <p>2. Evidencias de la aplicación</p>
+  <p>&nbsp;&nbsp;2.1. Estado de carga (Loading)</p>
+  <p>&nbsp;&nbsp;2.2. Estado de éxito (Success)</p>
+  <p>&nbsp;&nbsp;2.3. Estado de error (Error)</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ SECCIÓN 1: REPOSITORIO ============ -->
+<div class="seccion">
+  <h2>1. Enlace al repositorio</h2>
+  <div class="repo">
+    <p>Código fuente completo en GitHub:<br>
+    <a href="https://github.com/LangelCG/Trabajos-Desarrollo-Movil-Nativo" target="_blank">
+      https://github.com/LangelCG/Trabajos-Desarrollo-Movil-Nativo
+    </a></p>
+    <p>Rama: main &nbsp;|&nbsp; Carpeta: movil/Practica17/</p>
+  </div>
+  <p>La aplicación implementa el patrón <b>MVVM</b> con una clase sellada
+  <code>sealed interface UiState</code> que expone tres estados: <b>Loading</b>,
+  <b>Success(datos)</b> y <b>Error(mensaje)</b>. El <b>MainViewModel</b> mantiene el estado en un
+  <b>MutableStateFlow</b> y lo expone como <b>StateFlow</b> inmutable; la simulación de la operación
+  asíncrona se ejecuta con <b>viewModelScope.launch</b> y <b>delay</b>. La vista consume el flujo
+  con <b>collectAsStateWithLifecycle()</b> y renderiza el indicador de carga, la lista de datos o el
+  mensaje de error con opción de reintento según el estado recibido.</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ SECCIÓN 2: EVIDENCIAS ============ -->
+<div class="seccion">
+  <h2>2. Evidencias de la aplicación</h2>
+
+  <h3>2.1. Estado de carga (Loading)</h3>
+  <div class="figura">
+    <img src="screenshot_loading.png" alt="Estado de carga con indicador circular">
+  </div>
+
+  <h3>2.2. Estado de éxito (Success)</h3>
+  <div class="figura">
+    <img src="screenshot_success.png" alt="Estado de exito con lista de datos">
+  </div>
+
+  <h3>2.3. Estado de error (Error)</h3>
+  <div class="figura">
+    <img src="screenshot_error.png" alt="Estado de error con opcion de reintento">
+  </div>
+</div>
+
+</body>
+</html>

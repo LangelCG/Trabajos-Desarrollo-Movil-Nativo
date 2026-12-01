@@ -5,29 +5,30 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 
 @Composable
 fun NotificacionScreen(viewModel: NotificacionViewModel) {
     val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
+    var tokenFCM by remember { mutableStateOf("—") }
 
     val permisoLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -44,9 +45,9 @@ fun NotificacionScreen(viewModel: NotificacionViewModel) {
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            elevation = androidx.compose.material3.CardDefaults.cardElevation(2.dp)
+            elevation = CardDefaults.cardElevation(2.dp)
         ) {
-            androidx.compose.foundation.layout.Row(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
@@ -106,10 +107,7 @@ fun NotificacionScreen(viewModel: NotificacionViewModel) {
 
         Button(
             onClick = {
-                val token = viewModel.obtenerTokenFCM()
-                coroutineScope.launch {
-                    // En una implementación real se enviaría el token al servidor FCM
-                }
+                tokenFCM = viewModel.obtenerTokenFCM()
             },
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -119,7 +117,7 @@ fun NotificacionScreen(viewModel: NotificacionViewModel) {
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            text = "Token FCM: ${viewModel.obtenerTokenFCM()}",
+            text = "Token FCM: $tokenFCM",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

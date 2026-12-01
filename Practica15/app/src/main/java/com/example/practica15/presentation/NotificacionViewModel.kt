@@ -8,9 +8,10 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.ViewModel
 import com.example.practica15.MainActivity
 
-class NotificacionViewModel {
+class NotificacionViewModel : ViewModel() {
 
     private val CHANNEL_ID = "canal_practica15"
     private val CHANNEL_NAME = "Notificaciones Práctica 15"
